@@ -1,0 +1,115 @@
+@prefix bsc-tech: <https://w3id.org/sstim/framework/bsc/technique/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix profile: <https://biosyncare.com/sstim-profile/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sstim: <https://w3id.org/sstim#> .
+@prefix sstim-v: <https://w3id.org/sstim/vocab#> .
+
+profile:assertionStatus rdfs:label "assertion status" .
+
+profile:describesImplementation rdfs:label "describes implementation" .
+
+profile:hasStatement rdfs:label "has statement" .
+
+profile:record a profile:ProductProfile ;
+    dct:created "2026-12-01" ;
+    profile:describesImplementation <https://w3id.org/sstim/implementation/biosyncare> ;
+    profile:hasStatement <https://biosyncare.com/sstim-profile/claim/ai>,
+        <https://biosyncare.com/sstim-profile/claim/android>,
+        <https://biosyncare.com/sstim-profile/claim/binaural>,
+        <https://biosyncare.com/sstim-profile/claim/breathing>,
+        <https://biosyncare.com/sstim-profile/claim/ios>,
+        <https://biosyncare.com/sstim-profile/claim/isochronic>,
+        <https://biosyncare.com/sstim-profile/claim/martigli>,
+        <https://biosyncare.com/sstim-profile/claim/rooms>,
+        <https://biosyncare.com/sstim-profile/claim/symmetry>,
+        <https://biosyncare.com/sstim-profile/claim/synthesis>,
+        <https://biosyncare.com/sstim-profile/claim/web> ;
+    profile:referenceRelease <https://w3id.org/sstim/0.21.0> ;
+    profile:reviewStatus "draft first-party reference; not yet approved for publication" .
+
+profile:referenceRelease rdfs:label "reference release" .
+
+profile:reportedTechnique rdfs:label "reported technique" .
+
+profile:reviewStatus rdfs:label "review status" .
+
+profile:ProductProfile rdfs:label "Product profile" .
+
+<https://biosyncare.com/sstim-profile/claim/ai> a profile:CapabilityStatement ;
+    rdfs:label "Seraphony preset personalization" ;
+    dct:source <https://biosyncare.com/llms-full.txt> ;
+    profile:assertionStatus "vendor-documented; not independently measured" .
+
+<https://biosyncare.com/sstim-profile/claim/android> a profile:CapabilityStatement ;
+    rdfs:label "Android application" ;
+    dct:source <https://play.google.com/store/apps/details?id=com.biosyncare.app> ;
+    profile:assertionStatus "vendor-documented; not independently measured" .
+
+<https://biosyncare.com/sstim-profile/claim/binaural> a profile:CapabilityStatement ;
+    rdfs:label "Binaural beat generation" ;
+    dct:references <https://github.com/w3c-cg/sstim/blob/v0.21.0/static/ontology/instances/frameworks/bsc.ttl> ;
+    dct:source <https://biosyncare.com/llms-full.txt> ;
+    profile:assertionStatus "vendor-documented; not independently measured" ;
+    profile:reportedTechnique sstim-v:techBinauralBeats .
+
+<https://biosyncare.com/sstim-profile/claim/breathing> a profile:CapabilityStatement ;
+    rdfs:label "Guided breathing with audio and visual cues" ;
+    dct:source <https://play.google.com/store/apps/details?id=com.biosyncare.app> ;
+    profile:assertionStatus "vendor-documented; not independently measured" .
+
+<https://biosyncare.com/sstim-profile/claim/ios> a profile:CapabilityStatement ;
+    rdfs:label "iPhone application" ;
+    dct:source <https://biosyncare.com/llms-full.txt> ;
+    profile:assertionStatus "vendor-documented; not independently measured" .
+
+<https://biosyncare.com/sstim-profile/claim/isochronic> a profile:CapabilityStatement ;
+    rdfs:label "Isochronic tones" ;
+    dct:references <https://github.com/w3c-cg/sstim/blob/v0.21.0/static/ontology/instances/frameworks/bsc.ttl> ;
+    dct:source <https://biosyncare.com/llms-full.txt> ;
+    profile:assertionStatus "vendor-documented; not independently measured" ;
+    profile:reportedTechnique sstim-v:techIsochronicTones .
+
+<https://biosyncare.com/sstim-profile/claim/martigli> a profile:CapabilityStatement ;
+    rdfs:label "Martigli breathing oscillation" ;
+    dct:references <https://github.com/w3c-cg/sstim/blob/v0.21.0/static/ontology/instances/frameworks/bsc.ttl> ;
+    dct:source <https://biosyncare.com/llms-full.txt> ;
+    profile:assertionStatus "vendor-documented; not independently measured" ;
+    profile:reportedTechnique bsc-tech:martigli-breathing-oscillation .
+
+<https://biosyncare.com/sstim-profile/claim/rooms> a profile:CapabilityStatement ;
+    rdfs:label "Shared synchronized sessions (reported, not measured)" ;
+    dct:source <https://play.google.com/store/apps/details?id=com.biosyncare.app> ;
+    profile:assertionStatus "vendor-documented; not independently measured" .
+
+<https://biosyncare.com/sstim-profile/claim/symmetry> a profile:CapabilityStatement ;
+    rdfs:label "Symmetry permutation patterns" ;
+    dct:references <https://github.com/w3c-cg/sstim/blob/v0.21.0/static/ontology/instances/frameworks/bsc.ttl> ;
+    dct:source <https://biosyncare.com/llms-full.txt> ;
+    profile:assertionStatus "vendor-documented; not independently measured" ;
+    profile:reportedTechnique bsc-tech:symmetry-permutation-entrainment .
+
+<https://biosyncare.com/sstim-profile/claim/synthesis> a profile:CapabilityStatement ;
+    rdfs:label "Real-time sound synthesis" ;
+    dct:source <https://play.google.com/store/apps/details?id=com.biosyncare.app> ;
+    profile:assertionStatus "vendor-documented; not independently measured" .
+
+<https://biosyncare.com/sstim-profile/claim/web> a profile:CapabilityStatement ;
+    rdfs:label "Web application" ;
+    dct:source <https://biosyncare.com/llms-full.txt> ;
+    profile:assertionStatus "vendor-documented; not independently measured" .
+
+<https://w3id.org/sstim/implementation/biosyncare> a schema:SoftwareApplication,
+        sstim:SensoryStimulationImplementation ;
+    rdfs:label "BioSynCare" ;
+    dct:contributor <https://w3id.org/sstim/organization/aeterni-anima> ;
+    dct:description "Commercial sensory-stimulation application implementing the BSC framework; private catalog excluded." ;
+    dct:source <https://biosyncare.com/llms-full.txt>,
+        <https://github.com/w3c-cg/sstim/blob/v0.21.0/static/ontology/instances/implementations/implementations.ttl>,
+        <https://play.google.com/store/apps/details?id=com.biosyncare.app> ;
+    schema:url <https://biosyncare.com/> ;
+    sstim:implementsFramework <https://w3id.org/sstim/framework/bsc> .
+
+profile:CapabilityStatement rdfs:label "Capability statement" .
+

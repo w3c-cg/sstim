@@ -305,6 +305,10 @@ shacl-modules:
 	cat $(call modules,ONTOLOGY_MODULES) > "$$tmp"; \
 	$(PYSHACL) -s $(SHAPES) "$$tmp"
 
+## Validation candidate only: the exact customer RDF graph is added to the
+## existing full instance SHACL gate, not to the public instance inventory.
+shacl-instances: INSTANCE_FILES += test/fixtures/reference-deliveries/biosyncare-product.ttl
+
 ## Validate RDF instances against shapes with ontology + vocabulary context
 shacl-instances:
 	@if [ -z "$(strip $(INSTANCE_FILES))" ]; then \
