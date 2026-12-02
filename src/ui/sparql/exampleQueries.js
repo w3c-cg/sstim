@@ -84,6 +84,28 @@ SELECT ?presetLabel ?bandLabel ?groupLabel WHERE {
 ORDER BY ?presetLabel`,
   },
   {
+    id: 'catalog-implementations',
+    category: 'Catalog',
+    title: 'Implementation identities — framework and optional product metadata',
+    description:
+      'Committed implementation records with their stated framework, website and platform when present. Blank cells mean unspecified metadata. A framework link does not establish support for its individual techniques, conformance, or endorsement.',
+    requiresLive: false,
+    sparql: `PREFIX sstim: <https://w3id.org/sstim#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <https://schema.org/>
+
+SELECT DISTINCT ?implementation ?label ?framework ?website ?platform WHERE {
+  GRAPH <https://w3id.org/sstim/graph/implementations> {
+    ?implementation a sstim:SensoryStimulationImplementation ;
+                    rdfs:label ?label ;
+                    sstim:implementsFramework ?framework .
+    OPTIONAL { ?implementation schema:url ?website }
+    OPTIONAL { ?implementation schema:operatingSystem ?platform }
+  }
+}
+ORDER BY ?label ?framework ?website ?platform`,
+  },
+  {
     id: 'ecosystem-live',
     category: 'Stakeholders',
     title: 'Live stakeholders — people & organizations',
