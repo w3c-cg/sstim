@@ -961,8 +961,8 @@ export const STAKEHOLDERS = [
     modalities: ['auditory'],
     review: 'candidate',
     era: 'active',
-    url: 'https://github.com/ttm/music/blob/1ec062dd1946362a3fb7095b61a96a3e1df77729/docs/sstim.rst',
-    summary: 'Open-source Python sound-synthesis library that renders auditory stimulation patterns and reads and writes SSTIM stimulus descriptions, with library-specific controls where required.',
+    url: 'https://ttm.github.io/music/sstim.html',
+    summary: 'Open-source Python sound-synthesis library, developed by Renato Fabbri and contributors, that renders auditory stimulation patterns and reads and writes SSTIM stimulus descriptions. Fabbri also maintains SSTIM.',
   },
   {
     id: 'sbagen',
