@@ -6,6 +6,7 @@ description, not that the named imaginary product or framework exists.
 """
 from pathlib import Path
 import hashlib
+import subprocess
 import tempfile
 import unittest
 
@@ -124,6 +125,48 @@ class ContextTest(unittest.TestCase):
     def test_invalid_candidate_identity(self):
         with self.assertRaises(sstim.SstimError):
             self.validate(implementation_iri="https://example.org/products/other")
+
+    def test_manifest_reserves_full_release_namespaces(self):
+        closure = sstim.resolve_profile("core", manifest=FROZEN)
+        self.assertIn("https://w3id.org/sstim#", closure.term_namespaces)
+        self.assertIn("https://w3id.org/sstim/vocab#", closure.term_namespaces)
+        self.assertIn("https://w3id.org/sstim/exposure#", closure.term_namespaces)
+        self.assertNotIn("https://w3id.org/sstim/framework/bsc/vocab#", closure.term_namespaces)
+        with self.assertRaisesRegex(sstim.SstimError, "context cannot define"):
+            sstim.validate(PRODUCT, closure=closure, context=[self.context(
+                PREFIX + '<https://w3id.org/sstim/vocab#invented> rdfs:label "Not a released term" .'
+            )])
+
+    def test_frozen_framework_and_framework_vocabulary(self):
+        # Use the actual immutable public framework dependencies, not a copy
+        # of a real implementation record. The candidate remains synthetic.
+        release = "8b6b218d5494d0db248c112c3aaf78925a436146"
+        self.assertEqual(subprocess.check_output(
+            ["git", "rev-parse", "v0.21.0^{commit}"], cwd=ROOT, text=True
+        ).strip(), release)
+        sources = [
+            ("instances/frameworks/bsc.ttl", "e21313bc6f2da60c61f915429c06c27e806a0889965380e1f69729babee8fa98"),
+            ("frameworks/bsc/bsc-vocab.ttl", "fae64fce4996b1aa25fdfad9c8c9414e043121c4bf9bdf92f43ffa3967a9eeb9"),
+        ]
+        pins = []
+        for relative, expected in sources:
+            body = subprocess.check_output(
+                ["git", "show", release + ":static/ontology/" + relative], cwd=ROOT
+            )
+            self.assertEqual(hashlib.sha256(body).hexdigest(), expected)
+            path = self.directory / Path(relative).name
+            path.write_bytes(body)
+            pins.append(expected + ":" + str(path))
+        data = PRODUCT.replace("implementsFramework ex:framework",
+                               "implementsFramework <https://w3id.org/sstim/framework/bsc>")
+        missing = self.validate(data, context=pins[:1])
+        self.assertFalse(missing.ok)
+        self.assertIn("https://w3id.org/sstim/framework/bsc/vocab#voiceMartigli", missing.undefined)
+        complete = self.validate(data, context=pins)
+        self.assertTrue(complete.ok, str(complete))
+        self.assertTrue(complete.conforms)
+        self.assertTrue(complete.additional_conforms)
+        self.assertFalse(complete.undefined)
 
     def test_cli_json(self):
         import contextlib

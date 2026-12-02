@@ -139,11 +139,13 @@ def _local_input(spec: str | Path) -> tuple[Graph, dict]:
             {"source": str(source), "sha256": actual, "expected_sha256": expected})
 
 
-def _sstim_term(node) -> bool:
-    # SSTIM terms use the hash namespaces; record IRIs use paths. Scoped
-    # framework concepts can be supplied in the explicit context.
-    return (isinstance(node, URIRef) and str(node).startswith(TERM_NAMESPACE)
-            and "#" in str(node))
+def _sstim_term(node, namespaces: tuple[str, ...]) -> bool:
+    return isinstance(node, URIRef) and str(node).startswith(namespaces)
+
+
+def _unresolved_fragment(node) -> bool:
+    # A missing framework vocabulary term is not an ignorable instance link.
+    return isinstance(node, URIRef) and "#" in str(node)
 
 
 def _messages(text: str) -> list[str]:
@@ -181,6 +183,12 @@ def validate(
 
     graph, source, artifact_hash = _as_graph(data)
     bodies = closure.read(offline=offline)
+    if context or shapes or implementation_iri:
+        if not closure.term_namespaces:
+            raise SstimError("explicit validation requires namespace metadata from a release manifest")
+        for module in closure.modules:
+            if hashlib.sha256(bodies[module.id]).hexdigest() != module.sha256:
+                raise SstimError("release module checksum mismatch: " + module.id)
     semantic = Graph()
     for module in closure.semantic_modules:
         semantic.parse(data=bodies[module.id].decode("utf-8"), format="turtle")
@@ -220,7 +228,7 @@ def validate(
         dep_subjects = {s for s in dependency.subjects() if isinstance(s, URIRef)}
         if dep_subjects & (subjects | defined | supplied_subjects):
             raise SstimError("context overlaps a candidate, released, or other context subject: " + metadata["source"])
-        if any(_sstim_term(s) for s in dep_subjects):
+        if any(_sstim_term(s, closure.term_namespaces) for s in dep_subjects):
             raise SstimError("context cannot define SSTIM vocabulary terms: " + metadata["source"])
         supplied_subjects |= dep_subjects
         supplied += dependency
@@ -233,7 +241,8 @@ def validate(
         # Vocabulary terms and predicates must resolve. Report other instance
         # references separately; required classes are checked by SHACL.
         predicates = set(graph.predicates()) | set(supplied.predicates())
-        missing_terms = {t for t in unresolved if _sstim_term(t) or t in predicates}
+        missing_terms = {t for t in unresolved if _sstim_term(t, closure.term_namespaces)
+                         or _unresolved_fragment(t) or t in predicates}
         report.undefined = sorted(str(t) for t in missing_terms)
         report.unresolved_instance_references = sorted(str(t) for t in unresolved - missing_terms)
     else:

@@ -2,7 +2,7 @@
 
 **Status:** client-tool proposal. This does not add an ontology profile or alter released shapes. Follow ADR 0062's open, uniform ecosystem contribution path: list, record, notify, review, enrich. Contributors may prepare a proposed implementation record for curator review. Publication is a separate decision under the existing governance.
 
-The released Full profile requires an implementation to identify a framework. To validate the candidate alone, supply the relevant framework/protocol definitions as explicit local context, not the existing implementation catalog. Context cannot contain triples with the candidate's subject or redefine released subjects. Use sources from a reviewed version or immutable commit. Optional hash pins verify the exact supplied bytes; neither a hash nor successful SHACL establishes that a claimed product or framework exists.
+The released Full profile requires an implementation to identify a framework. To validate the candidate alone, supply the relevant framework/protocol definitions as explicit local context, not the existing implementation catalog. Context cannot contain triples with the candidate's subject or redefine released subjects. Universal term namespaces are derived from the complete release manifest, even when validating a narrower profile. Framework-owned vocabularies outside those namespaces may be supplied explicitly; unresolved fragment references still fail containment. Use sources from a reviewed version or immutable commit. Optional hash pins verify the exact supplied bytes; neither a hash nor successful SHACL establishes that a claimed product or framework exists.
 
 For example, after preparing a synthetic candidate and obtaining the reviewed framework context and its independently recorded digest:
 
@@ -22,4 +22,4 @@ Report the candidate hash, release and profile, module hashes, context and suppl
 
 ## Tests
 
-`make sstim-package` runs the package tests with synthetic candidates against the frozen release. These include missing type, label and framework, unresolved and invented vocabulary references, overlapping context, wrong hash/release, extra shape independence, and the explicit namespace boundary. No real product is embedded as a test fixture.
+`make sstim-package` runs the package tests with synthetic candidates against the frozen release. These include missing type, label and framework, unresolved and invented vocabulary references, overlapping context, wrong hash/release, extra shape independence, and the explicit namespace boundary. A synthetic implementation also exercises the unmodified public BSC framework and its vocabulary from the pinned v0.21.0 Git commit, checking the independently recorded dependency digests, rejecting omitted vocabulary, and accepting complete context. No real product is embedded as a test fixture.
