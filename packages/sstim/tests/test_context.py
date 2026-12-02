@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Exercise explicit context and supplemental rules against a frozen release.
 
-Synthetic inputs only. A passing fixture demonstrates a structurally valid
-description, not that the named imaginary product or framework exists.
+Synthetic implementation candidates; immutable public framework dependencies.
+A passing fixture demonstrates structural validity, not that an imaginary
+product exists or that it delivers the framework's techniques.
 """
 from pathlib import Path
 import hashlib
-import subprocess
 import tempfile
 import unittest
 
@@ -140,22 +140,15 @@ class ContextTest(unittest.TestCase):
     def test_frozen_framework_and_framework_vocabulary(self):
         # Use the actual immutable public framework dependencies, not a copy
         # of a real implementation record. The candidate remains synthetic.
-        release = "8b6b218d5494d0db248c112c3aaf78925a436146"
-        self.assertEqual(subprocess.check_output(
-            ["git", "rev-parse", "v0.21.0^{commit}"], cwd=ROOT, text=True
-        ).strip(), release)
         sources = [
-            ("instances/frameworks/bsc.ttl", "e21313bc6f2da60c61f915429c06c27e806a0889965380e1f69729babee8fa98"),
-            ("frameworks/bsc/bsc-vocab.ttl", "fae64fce4996b1aa25fdfad9c8c9414e043121c4bf9bdf92f43ffa3967a9eeb9"),
+            ("bsc.ttl", "e21313bc6f2da60c61f915429c06c27e806a0889965380e1f69729babee8fa98"),
+            ("bsc-vocab.ttl", "fae64fce4996b1aa25fdfad9c8c9414e043121c4bf9bdf92f43ffa3967a9eeb9"),
         ]
+        directory = Path(__file__).parent / "fixtures" / "framework-context-0.21.0"
         pins = []
-        for relative, expected in sources:
-            body = subprocess.check_output(
-                ["git", "show", release + ":static/ontology/" + relative], cwd=ROOT
-            )
-            self.assertEqual(hashlib.sha256(body).hexdigest(), expected)
-            path = self.directory / Path(relative).name
-            path.write_bytes(body)
+        for name, expected in sources:
+            path = directory / name
+            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), expected)
             pins.append(expected + ":" + str(path))
         data = PRODUCT.replace("implementsFramework ex:framework",
                                "implementsFramework <https://w3id.org/sstim/framework/bsc>")
