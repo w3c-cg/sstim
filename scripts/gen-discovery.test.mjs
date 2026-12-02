@@ -100,6 +100,9 @@ test('every link llms.txt publishes has a file behind it', () => {
     // API v1 is generated from checksum-verified release snapshots during the
     // build (after this test runs), not tracked under static/. The generator
     // has its own output tests and the subsequent build checks real artifacts.
+    if (path === '/api/instances/v1/implementations.json') {
+      return [resolve(ROOT, 'scripts/gen-implementation-catalog.mjs')]
+    }
     if (path === '/api/v1/index.json') {
       return [resolve(ROOT, 'scripts/gen-concept-reference.mjs')]
     }

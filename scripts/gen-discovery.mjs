@@ -167,6 +167,7 @@ export const LLMS_SECTIONS = [
       ['Workbench entrance', { site: '/' }, 'the non-normative executable reference environment; previously developed as BSC Lab'],
       ['Graph Navigator', { site: '/graph/' }, 'browse the OWL/SKOS graph'],
       ['SPARQL interface', { site: '/sparql/' }, 'query the ontology in the browser'],
+      ['Committed implementation identities', { site: '/api/instances/v1/implementations.json' }, 'mutable read-only identity catalog derived from committed public records; not the released vocabulary or a capability index'],
       ['Patch Studio', { site: '/creator/' }, 'author stimulation patches; its authoring model is a Workbench model, not the catalog preset format'],
       ['Reference presets', { site: '/presets/' }, 'public example data'],
       ['Published protocols', { site: '/protocols/' }, 'protocols from published papers, compared side by side: stimulus, levels and the stage each holds at, schedule, arms and population'],
