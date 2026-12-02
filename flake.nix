@@ -116,7 +116,7 @@
             pythonImportsCheck = [ "hed" ];
           };
 
-          pyshacl = py.pkgs.buildPythonApplication rec {
+          pyshacl = py.pkgs.buildPythonPackage rec {
             pname = "pyshacl";
             version = "0.26.0";
             pyproject = true;
@@ -243,8 +243,7 @@
 
             packages = [
               pkgs.nodejs_24      # matches CI (.github/workflows) and package.json
-              (py.withPackages (ps: [ ps.rdflib ps.jsonschema ps.hatchling ps.build ps.twine hedtools ]))  # RDF tooling, manifest JSON Schema validation, the sstim client's build/publish tooling, HED validation (ADR 0025)
-              pyshacl             # vendored `pyshacl` CLI — SHACL for `make validate`
+              (py.withPackages (ps: [ ps.rdflib ps.jsonschema ps.hatchling ps.build ps.twine hedtools pyshacl ]))  # RDF tooling, SHACL CLI and Python API, package tooling, HED validation
               pylode              # vendored `pylode` CLI — SKOS vocab HTML docs (`make vocab-docs`)
               robot               # ROBOT + HermiT/ELK — OWL DL consistency for `make reason`
               widoco              # WIDOCO — ontology HTML reference docs for `make ontology-docs`
