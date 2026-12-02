@@ -85,3 +85,22 @@ the exact 0.21.0 frozen manifest, with a successful case and independently
 failing type/label/framework/reference/release/dependency/date/source/namespace
 checks, including a real SHACL failure in the dependency. The test corpus is
 not a product catalog.
+
+## Discovery surface (proposed implementation)
+
+The static build derives `api/v1/implementations/index.json` exclusively from
+the committed sources in the existing loader's implementation inventory.
+It includes canonical identity, language-tagged descriptions, explicit
+framework/protocol references, product URLs and operating-system metadata
+when actually asserted, and source-file SHA256 hashes. It is a mutable
+instance catalog, not part of the frozen Concept Reference API. It does not
+read live agent relationships, private ledgers or synthetic fixtures. A
+duplicate implementation identity fails the build.
+
+The Workbench catalog at `/ecosystem/implementations/` uses that same view.
+Searching textual descriptions and filtering recorded framework membership
+are supported; positive capability filters are deliberately not exposed until
+the proposed ADR is approved and implemented. SDKs and MCP consumers can
+retrieve this JSON directly, but package releases, hosted MCP tool updates
+and public publication are separate steps. No existing product listing is
+changed or enriched by the code itself.
