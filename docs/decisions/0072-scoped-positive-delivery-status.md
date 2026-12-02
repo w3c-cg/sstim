@@ -16,6 +16,10 @@ Reuse the three independent review axes of the existing EvidenceReviewDecision m
 
 The existing `reviewsAssessment` relation targets EvidenceAssessmentClaim and must not be used for KnowledgeStatusAssertion as it stands. Prefer a sibling knowledge-status review decision and target relation sharing the existing relationship, independence, conflict-disclosure and decision vocabulary and immutable review pattern. Alternatively, a generalization of the review-decision class and target relation may be considered after checking OWL domains, ranges, SHACL and compatibility. Do not recast delivery status as an efficacy assessment just to reuse the existing relation. Independent review of this proposal should settle the exact representation before any terms are minted.
 
+### Open question for independent review: queryable provenance methods
+
+The existing KnowledgeStatusActivity shape requires a `prov:used` value but does not classify the method. Therefore a query for measured delivery cannot safely distinguish measurement from vendor documentation or other documentary sources merely by inspecting that property. Determine whether an existing controlled method vocabulary can be reused or whether a minimal controlled method classification is needed, with separately identified source, method and conditions. Retain the three review axes independently: measurement is a method, while independence is a policy-based determination, not a synonym for measurement. If the adopted representation supports a measured-only filter, require explicit method classification and a regression test that excludes documentary assertions even when they have a favorable independent review. Missing method classification must remain unknown, not measured.
+
 Record any material version, platform or configuration scope. Do not copy framework descriptions as proof of product behavior. Unknown remains unknown. Preserve dated assertions and review decisions; corrections supersede earlier revisions rather than overwriting them.
 
 ### Shape and test changes required if accepted
