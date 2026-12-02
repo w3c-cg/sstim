@@ -18,7 +18,7 @@ The optional bundled identity shape is a bounded metadata check for a single imp
 
 Explicit implementation review permits the exact nominated curator-assigned implementation IRI, never a vocabulary term or permission to mint records. Other SSTIM instance references not supplied in context are listed separately, not represented as verified. Required class references still have to satisfy released and supplemental SHACL. The ordinary external validation namespace rule remains in force when no implementation IRI is nominated.
 
-Report the candidate hash, release and profile, module hashes, context and supplemental-shape hashes and results separately. The JSON result is reproducible given the same bytes and tool version. Additional shape conformance only means those supplied constraints were satisfied; the caller must select appropriate shapes. No result validates scientific truth, regulatory claims, source authenticity, publication status, or independent product measurements.
+Report the candidate hash, release and profile, module hashes, context and supplemental-shape hashes and results separately. Use the same file locations (or absolute RDF IRIs), input bytes, frozen manifest and tool version to reproduce the semantic validation result. The JSON report is not necessarily byte-identical across machines. Additional shape conformance only means those supplied constraints were satisfied; the caller must select appropriate shapes. No result validates scientific truth, regulatory claims, source authenticity, publication status, or independent product measurements.
 
 ## Tests
 

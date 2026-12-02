@@ -79,8 +79,9 @@ class Report:
         for term in self.undefined:
             lines.append(f"           not in this profile: {term}")
         lines.append(
-            f"  {'ok    ' if not self.minted else 'FAILED'} nothing minted under "
-            f"{TERM_NAMESPACE}"
+            f"  {'ok    ' if not self.minted else 'FAILED'} "
+            + ("namespace discipline for nominated implementation review"
+               if self.implementation_iri else f"nothing minted under {TERM_NAMESPACE}")
         )
         for term in self.minted:
             lines.append(f"           minted: {term}")
@@ -174,7 +175,8 @@ def validate(
         closure = resolve_profile(profile, version=version, manifest=manifest, offline=offline)
     if version is not None and closure.version != version:
         raise SstimError(f"requested version {version} differs from resolved {closure.version}")
-    if (context or shapes or implementation_iri) and closure.is_development:
+    if (context or shapes or implementation_iri) and (
+            closure.is_development or not re.fullmatch(r"\d+\.\d+\.\d+", closure.version)):
         raise SstimError("explicit context or supplemental validation requires a frozen release")
 
     graph, source, artifact_hash = _as_graph(data)
@@ -227,11 +229,13 @@ def validate(
     used = {term for triple in graph + supplied for term in triple
             if isinstance(term, URIRef) and str(term).startswith(TERM_NAMESPACE)}
     unresolved = used - defined - subjects - supplied_subjects
-    if context or implementation_iri:
-        # Distinguish vocabulary containment from mutable instance resolution.
-        # SHACL still checks the class of any required framework/protocol.
-        report.undefined = sorted(str(t) for t in unresolved if _sstim_term(t))
-        report.unresolved_instance_references = sorted(str(t) for t in unresolved if not _sstim_term(t))
+    if implementation_iri:
+        # Vocabulary terms and predicates must resolve. Report other instance
+        # references separately; required classes are checked by SHACL.
+        predicates = set(graph.predicates()) | set(supplied.predicates())
+        missing_terms = {t for t in unresolved if _sstim_term(t) or t in predicates}
+        report.undefined = sorted(str(t) for t in missing_terms)
+        report.unresolved_instance_references = sorted(str(t) for t in unresolved - missing_terms)
     else:
         report.undefined = sorted(str(t) for t in unresolved)
 
@@ -253,6 +257,7 @@ def validate(
         path = Path(__file__).parent / "shapes" / "implementation-identity.ttl"
         identity, metadata = _local_input(path)
         root = next(identity.subjects(RDF.type, SH.NodeShape))
+        identity.remove((root, SH.targetClass, None))
         identity.add((root, SH.targetNode, nominated))
         extra.append((identity, metadata))
     extra.extend(_local_input(spec) for spec in shapes)
@@ -262,7 +267,7 @@ def validate(
             conforms, _, text = shacl_validate(
                 data_graph, shacl_graph=shape_graph, advanced=True, debug=False
             )
-            report.additional_shapes.append(metadata)
+            report.additional_shapes.append({**metadata, "conforms": bool(conforms)})
             if not conforms:
                 report.additional_conforms = False
                 report.additional_violations.extend(_messages(text))

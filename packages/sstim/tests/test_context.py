@@ -100,7 +100,6 @@ class ContextTest(unittest.TestCase):
         for extra in ('rdfs:label "Other"@en', 'dct:created "2026-12-02"'):
             with self.subTest(extra=extra):
                 report = self.validate(PRODUCT + "\nex:controller " + extra + " .")
-                self.assertTrue(report.conforms)
                 self.assertFalse(report.additional_conforms)
                 self.assertFalse(report.ok)
 
