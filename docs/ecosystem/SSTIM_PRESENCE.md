@@ -162,6 +162,7 @@ PublicMCPs and Awesome Copilot), and its ledger holds the others
 |---|---|---|
 | [Open Knowledge Graphs](https://openknowledgegraphs.com/resource/sstim/) | A catalog rebuilt daily from Wikidata. A review on 2026-11-16 ([issue #274](https://github.com/openknowledgegraphs/open-knowledge-graphs/issues/274)) kept SSTIM as one of six retained resources | 2026-12-12, GitHub API |
 | [bio.tools](https://bio.tools/sstim) | `biotools:sstim`, added from the maintainer's account on 2026-12-14: SSTIM as ontology, web application, command-line tool, library and web API, under the EDAM topics Ontology and terminology and Neurobiology, with the operations Validation, Ontology visualisation, and Query and retrieval, the concept DOI, and credits to the Community Group, the maintainer and BioSynCare's support | 2026-12-14, bio.tools API; every link in the entry answered 200 except npm's pages, which refuse scripts (the npm registry answered 200) |
+| [SchemaScope](https://www.schemascope.org/o/sstim/) | Catalog entry with a dated evaluation of SSTIM v0.20.0. A separate v0.21.0 assessment was requested in [issue #12](https://github.com/CAIRNepal/schemascope/issues/12); not yet reflected in the entry. | 2026-12-15, public entry and GitHub issue |
 | [W3C community groups visualisation](https://mnot.github.io/w3c-community/) | An outside dataset of W3C community groups; its `data.json` names the repository | 2026-12-12, code search |
 
 ---
@@ -204,6 +205,8 @@ The SvelteKit analyser that studies the Workbench is in
 
 | Place | What | Date | State |
 |---|---|---|---|
+| [NEMAR on003061#2](https://github.com/nemarDatasets/on003061/issues/2) | Proposes an optional two-entry SSTIM companion for source audio; no change to the dataset or HED annotations | 2026-12-14 | Open proposal; no curator trial or adoption verified as of 2026-12-15 |
+| [TaskBounty](https://www.task-bounty.com/board/receipts/418b6b40-c7c5-4208-aa01-cf602f868494/4148eefe-5dff-4673-8159-a2a3fd244a60) | Public challenge about what a synthetic auditory stimulus log can establish, with a submitted research note | 2026-12-15 | Submission awaiting review when checked; no published SSTIM protocol, session or assessment verified |
 | [public-rqtf 2026Nov/0003](https://lists.w3.org/Archives/Public/public-rqtf/2026Nov/0003.html) | Whether a three-flashes-per-second bound is a fair machine-readable reading of WCAG 2.3.1 | 2026-11-12 | No reply in the November or December archive, 2026-12-12 |
 | [hed-schemas#416](https://github.com/hed-standard/hed-schemas/issues/416), [hed-javascript#836](https://github.com/hed-standard/hed-javascript/issues/836), [hed-schemas#422](https://github.com/hed-standard/hed-schemas/issues/422) | Encoding questions and a validator bug report from building the HED profile; in #422 one comment names SSTIM | 2026-08-20 to 2026-09-04 | Closed |
 | [dbpedia/archivo#58](https://github.com/dbpedia/archivo/issues/58) | Archivo had not crawled since February; a comment names SSTIM | 2026-08-18 | Open |
