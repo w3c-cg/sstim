@@ -242,10 +242,18 @@ this repository's marketplace. See
 binaural beats, retrieve each relevant term's source and provenance, and
 propose a mapping for my session JSON without inventing any ontology IRIs.”
 
-**Stewardship:** [SSTIM W3C Community Group](https://www.w3.org/community/sstim/)
-(primary author/project); with thanks to [BioSynCare](https://biosyncare.com)
-for support and contributions. Community Group publication is not a W3C
-Recommendation or formal endorsement. [Distribution and public directories](docs/ecosystem/MCP_DISTRIBUTION.md).
+**Stewardship:** The [W3C Sensory Stimulation Vocabulary Community Group](https://www.w3.org/community/sstim/)
+develops SSTIM through its public process. Community Group publication is not a
+W3C Recommendation or formal endorsement.
+
+**Project support:** [BioSynCare](https://biosyncare.com) supports development
+of SSTIM and SSTIM Workbench and contributes to the project. BioSynCare is a
+separate commercial application; this support does not confer governance
+authority or imply W3C endorsement of BioSynCare.
+
+**Where to find them:** [SSTIM](docs/ecosystem/SSTIM_PRESENCE.md) ·
+[SSTIM Workbench](docs/ecosystem/WORKBENCH_PRESENCE.md) ·
+[MCP and plugin distribution](docs/ecosystem/MCP_DISTRIBUTION.md).
 
 ## SSTIM Workbench
 
